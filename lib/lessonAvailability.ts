@@ -33,7 +33,9 @@ export function getLessonAvailability(): LessonAvailability[] {
 
   cachedLessonAvailability = Array.from({ length: 116 }, (_, index) => {
     const lessonNumber = index + 1
-    const hasVocabulary = (vocabularyData[lessonNumber] || []).length > 0
+    const vocabulary = vocabularyData[lessonNumber] || []
+    const hasVocabulary = vocabulary.length > 0
+    const hasUsage = vocabulary.some((word) => (word.explanation?.content?.length ?? 0) > 0)
     const hasGrammar = (grammarData[lessonNumber] || []).length > 0
     const hasQuiz = getQuizData(lessonNumber).length > 0
 
@@ -42,7 +44,8 @@ export function getLessonAvailability(): LessonAvailability[] {
 
     if (hasVocabulary) {
       sections.push('vocabulary')
-      routes.push('vocabulary', 'flashcard', 'exercise', 'usage')
+      routes.push('vocabulary', 'flashcard', 'exercise')
+      if (hasUsage) routes.push('usage')
     }
     if (hasGrammar) {
       sections.push('grammar')
