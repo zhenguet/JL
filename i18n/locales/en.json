@@ -120,7 +120,17 @@
   },
   "home": {
     "selectLesson": "Select a lesson to begin",
-    "lesson": "Lesson"
+    "lesson": "Lesson",
+    "searchLabel": "Search lessons",
+    "searchPlaceholder": "Enter a lesson number or level (N5, N4...)",
+    "filterByLevel": "Filter by level",
+    "allLevels": "All",
+    "available": "Available",
+    "comingSoon": "Coming soon",
+    "availableSummary": "lessons with learning content",
+    "continueLearning": "Continue learning",
+    "noResults": "No matching lessons found.",
+    "notAvailableYet": "Content is being prepared"
   },
   "alphabet": {
     "title": "Alphabet",

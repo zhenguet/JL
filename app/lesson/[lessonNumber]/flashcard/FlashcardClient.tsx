@@ -13,6 +13,15 @@ interface FlashcardClientProps {
   lessonNumber: number
 }
 
+function shuffleWords(words: VocabularyWord[]): VocabularyWord[] {
+  const shuffled = [...words]
+  for (let index = shuffled.length - 1; index > 0; index -= 1) {
+    const randomIndex = Math.floor(Math.random() * (index + 1))
+    ;[shuffled[index], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[index]]
+  }
+  return shuffled
+}
+
 export default function FlashcardClient({ lessonNumber }: FlashcardClientProps) {
   const { t } = useI18n()
   const vocabulary = vocabularyData[lessonNumber] || []
@@ -30,7 +39,7 @@ export default function FlashcardClient({ lessonNumber }: FlashcardClientProps) 
 
   useEffect(() => {
     if (vocabulary.length > 0) {
-      const shuffled = [...vocabulary].sort(() => Math.random() - 0.5)
+      const shuffled = shuffleWords(vocabulary)
       setShuffledWords(shuffled)
     }
   }, [vocabulary])
@@ -135,7 +144,7 @@ export default function FlashcardClient({ lessonNumber }: FlashcardClientProps) 
   }
 
   const handleShuffle = () => {
-    const shuffled = [...vocabulary].sort(() => Math.random() - 0.5)
+    const shuffled = shuffleWords(vocabulary)
     setShuffledWords(shuffled)
     setCurrentIndex(0)
     setIsFlipped(false)
@@ -226,7 +235,21 @@ export default function FlashcardClient({ lessonNumber }: FlashcardClientProps) 
       />
 
       {practiceMode === 'view' ? (
-        <div className="card-wrapper" onClick={handleFlip} ref={cardRef}>
+        <div
+          className="card-wrapper"
+          onClick={handleFlip}
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+              event.preventDefault()
+              handleFlip()
+            }
+          }}
+          ref={cardRef}
+          role="button"
+          tabIndex={0}
+          aria-pressed={isFlipped}
+          aria-label={`${currentWord.kanji || currentWord.hiragana}. ${isFlipped ? t.flashcard.hideMeaning : t.flashcard.clickToView}`}
+        >
           <div
             className={`card ${isFlipped ? 'flipped' : ''}`}
             style={{ height: `${cardHeight}px` }}

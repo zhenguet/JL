@@ -254,7 +254,10 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 export function getQuizData(lessonNumber: number): QuizQuestion[] {
-  return quizDataByLesson[lessonNumber] || quizDataByLesson[1] || [];
+  if (!Number.isInteger(lessonNumber) || lessonNumber < 1 || lessonNumber > quizzes.length) {
+    return [];
+  }
+  return quizDataByLesson[lessonNumber] || [];
 }
 
 /**
