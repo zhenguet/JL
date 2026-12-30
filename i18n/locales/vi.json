@@ -125,7 +125,17 @@
   },
   "home": {
     "selectLesson": "Chọn bài học để bắt đầu",
-    "lesson": "Bài"
+    "lesson": "Bài",
+    "searchLabel": "Tìm bài học",
+    "searchPlaceholder": "Nhập số bài hoặc cấp độ (N5, N4...)",
+    "filterByLevel": "Lọc theo cấp độ",
+    "allLevels": "Tất cả",
+    "available": "Có nội dung",
+    "comingSoon": "Đang chuẩn bị",
+    "availableSummary": "bài học có nội dung",
+    "continueLearning": "Tiếp tục học",
+    "noResults": "Không tìm thấy bài học phù hợp.",
+    "notAvailableYet": "Nội dung đang được cập nhật"
   },
   "alphabet": {
     "title": "Bảng chữ cái",

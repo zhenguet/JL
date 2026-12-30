@@ -1,6 +1,6 @@
 import HomePageClient from './HomePageClient'
+import { getLessonAvailability } from '@/lib/lessonAvailability'
 
 export default function HomePage() {
-  return <HomePageClient />
+  return <HomePageClient lessons={getLessonAvailability()} />
 }
-

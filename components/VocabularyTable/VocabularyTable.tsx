@@ -59,7 +59,7 @@ export default function VocabularyTable({ words, showKanji = true }: VocabularyT
             <table className="vocab-table">
               <thead>
                 <tr>
-                  <th>{t.vocabulary.kanji}</th>
+                  {showKanji && <th>{t.vocabulary.kanji}</th>}
                   <th>{t.vocabulary.hiragana}</th>
                   <th>{t.vocabulary.meaning}</th>
                   <th>{t.vocabulary.details}</th>
@@ -74,9 +74,11 @@ export default function VocabularyTable({ words, showKanji = true }: VocabularyT
                   return (
                     <React.Fragment key={word.id || index}>
                       <tr className="vocab-row">
-                        <td className="kanji-cell">
-                          {word.kanji || <span className="no-kanji">-</span>}
-                        </td>
+                        {showKanji && (
+                          <td className="kanji-cell">
+                            {word.kanji || <span className="no-kanji">-</span>}
+                          </td>
+                        )}
                         <td className="hiragana-cell">
                           {shouldShowHiragana ? word.hiragana : '-'}
                         </td>
@@ -86,6 +88,7 @@ export default function VocabularyTable({ words, showKanji = true }: VocabularyT
                             <Button
                               variant="secondary"
                               onClick={() => toggleExpand(word.id)}
+                              aria-expanded={isExpanded}
                             >
                               {isExpanded ? t.vocabulary.collapse : t.vocabulary.expand}
                             </Button>
@@ -94,7 +97,7 @@ export default function VocabularyTable({ words, showKanji = true }: VocabularyT
                       </tr>
                       {isExpanded && hasExplanation && (
                         <tr className="vocab-detail-row">
-                          <td colSpan={4} className="detail-content">
+                          <td colSpan={showKanji ? 4 : 3} className="detail-content">
                             <div className="vocab-detail">
                               <div className="detail-section">
                                 <h4>{t.vocabulary.explanation}:</h4>

@@ -125,7 +125,17 @@
   },
   "home": {
     "selectLesson": "レッスンを選択して開始",
-    "lesson": "課"
+    "lesson": "課",
+    "searchLabel": "レッスンを検索",
+    "searchPlaceholder": "レッスン番号またはレベルを入力（N5、N4...）",
+    "filterByLevel": "レベルで絞り込む",
+    "allLevels": "すべて",
+    "available": "学習可能",
+    "comingSoon": "準備中",
+    "availableSummary": "レッスンに学習コンテンツがあります",
+    "continueLearning": "学習を続ける",
+    "noResults": "一致するレッスンが見つかりません。",
+    "notAvailableYet": "コンテンツを準備中です"
   },
   "alphabet": {
     "title": "文字表",

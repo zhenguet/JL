@@ -135,6 +135,16 @@ export interface Translations {
   home: {
     selectLesson: string
     lesson: string
+    searchLabel: string
+    searchPlaceholder: string
+    filterByLevel: string
+    allLevels: string
+    available: string
+    comingSoon: string
+    availableSummary: string
+    continueLearning: string
+    noResults: string
+    notAvailableYet: string
   }
   alphabet: {
     title: string
