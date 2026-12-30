@@ -525,3 +525,9 @@
   }
 }
 
+
+
+.card-wrapper[role='button']:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 4px;
+}

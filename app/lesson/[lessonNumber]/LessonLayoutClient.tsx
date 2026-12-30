@@ -41,6 +41,9 @@ export default function LessonLayoutClient({
     return () => window.removeEventListener('resize', checkScreenSize);
   }, []);
 
+  const currentLesson = Number.parseInt(lessonNumber, 10);
+  const currentLessonData = availableLessons.find((lesson) => lesson.lessonNumber === currentLesson);
+  const currentRoutes = new Set<LessonRoute>(currentLessonData?.routes ?? []);
   const menuItems = [
     { path: '/', label: t.navigation.home, isHome: true },
     { path: 'vocabulary', label: t.navigation.vocabulary },
@@ -49,9 +52,8 @@ export default function LessonLayoutClient({
     { path: 'exercise', label: t.navigation.exercise },
     { path: 'usage', label: t.navigation.usage },
     { path: 'quiz', label: t.navigation.quiz },
-  ];
+  ].filter((item) => item.isHome || currentRoutes.has(item.path as LessonRoute));
 
-  const currentLesson = Number.parseInt(lessonNumber, 10);
   const availableLessonNumbers = availableLessons.map((lesson) => lesson.lessonNumber);
   const prevLesson = [...availableLessonNumbers].reverse().find((lesson) => lesson < currentLesson) ?? null;
   const nextLesson = availableLessonNumbers.find((lesson) => lesson > currentLesson) ?? null;
@@ -91,6 +93,8 @@ export default function LessonLayoutClient({
           variant="primary"
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label="Toggle menu"
+          aria-expanded={isMenuOpen}
+          aria-controls="lesson-sidebar"
           className="lesson-menu-toggle"
         >
           {isMenuOpen ? <CloseIcon /> : <MenuIcon />}
@@ -113,7 +117,7 @@ export default function LessonLayoutClient({
           onClick={() => setIsMenuOpen(false)}
         />
       )}
-      <aside className={`lesson-sidebar ${isMenuOpen ? 'open' : ''}`}>
+      <aside id="lesson-sidebar" className={`lesson-sidebar ${isMenuOpen ? 'open' : ''}`}>
         <div className="lesson-sidebar-header">
           <Button
             variant="secondary"
